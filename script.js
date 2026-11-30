@@ -211,6 +211,7 @@ document.getElementById('whatsappConfirm').addEventListener('click', async ()=>{
   const name = document.getElementById('fName').value.trim();
   const phone = document.getElementById('fPhone').value.trim();
   const errBox = document.getElementById('saveError');
+  const confirmBtn = document.getElementById('whatsappConfirm');
 
   if(!name || !/^[0-9]{10}$/.test(phone)){
     errBox.style.display = 'block';
@@ -223,15 +224,27 @@ document.getElementById('whatsappConfirm').addEventListener('click', async ()=>{
   const slotsArr = [...state.selectedSlots].sort();
   const slotsLabel = slotsArr.join(', ');
 
-  if(supabaseClient){
+  if (supabaseClient) {
+    confirmBtn.disabled = true;
     const { error } = await supabaseClient.from('bookings').insert({
       name, phone, date: dKey, slots: slotsArr.join(','), total
     });
-    if(error){
+    confirmBtn.disabled = false;
+
+    if (error) {
       console.warn('Could not save booking to Supabase:', error);
-    } else {
-      bookings.push({ turfId: t.id, date: dKey, slots: slotsArr, status: 'confirmed' });
+      if ((error.message || '').includes('SLOT_TAKEN')) {
+        alert('Sorry, someone just booked one of these slots. Please pick another.');
+        closeFormModal();
+        state.selectedSlots = [];
+        await loadBookingsFromSupabase();
+        renderSlots(); renderSummary();
+      } else {
+        alert('Could not save your booking. Please try again.');
+      }
+      return; // don't open WhatsApp if the booking wasn't saved
     }
+    bookings.push({ turfId: t.id, date: dKey, slots: slotsArr, status: 'confirmed' });
   }
 
   const msg = `Hi! I'd like to book ${t.name} on ${dateLabel} for slot(s) ${slotsLabel} — total ₹${total}. Name: ${name}, Phone: ${phone}. I've paid via Google Pay, sharing the screenshot here.`;
