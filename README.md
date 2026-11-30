@@ -21,6 +21,7 @@ Thanks goes to these wonderful people:
     </td>
   </tr>
 </table>
+
 ## Features
 
 - 7-day date selector with live slot availability
