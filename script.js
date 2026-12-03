@@ -8,6 +8,11 @@ const COURT = {
     tags: ['Wooden court', 'Floodlit', 'Singles & doubles']
 };
 
+// UPI payment details
+const UPI_ID = 'jayaraj001g@okhdfcbank';
+const UPI_NAME = 'Vels Indoor Sports Academy';
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
 // Operating hours: Mon–Fri 7pm–11pm, Sat–Sun 11am–8pm
 function slotTimesFor(d) {
     const day = d.getDay(); // 0=Sun ... 6=Sat
@@ -173,9 +178,22 @@ document.getElementById('reviewBtn').addEventListener('click', ()=>{
     <div><span>Slots</span><b>${[...state.selectedSlots].sort().join(', ')}</b></div>
     <div><span>Total</span><b>₹${total}</b></div>
   `;
+  document.getElementById('upiAmt').textContent = total;
+  document.getElementById('upiPayBtn').style.display = IS_MOBILE ? 'block' : 'none';
+  document.getElementById('qrBox').style.display = IS_MOBILE ? 'none' : 'block';
   formOverlay.classList.add('show');
 });
 function closeFormModal(){ formOverlay.classList.remove('show'); }
+
+/* ---------------- UPI deep link (opens GPay / PhonePe / Paytm on mobile) ---------------- */
+document.getElementById('upiPayBtn').addEventListener('click', ()=>{
+  const total = state.selectedSlots.length * COURT.price;
+  if(total <= 0) return;
+  const d = DATES[state.dateIdx];
+  const note = `Court ${d.getDate()}/${d.getMonth()+1} ${[...state.selectedSlots].sort().join(',')}`;
+  const url = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${total}.00&cu=INR&tn=${encodeURIComponent(note)}`;
+  window.location.href = url;
+});
 document.getElementById('closeForm').addEventListener('click', closeFormModal);
 document.getElementById('cancelForm').addEventListener('click', closeFormModal);
 

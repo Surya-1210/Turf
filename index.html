@@ -144,7 +144,10 @@
                 <div class="field"><label>Phone number</label><input type="tel"
                         id="fPhone" required placeholder="10-digit mobile"
                         pattern="[0-9]{10}"></div>
-                <div
+                <button type="button" class="btn btn-primary" id="upiPayBtn"
+                    style="display:none; width:100%; margin:18px 0;">Pay ₹<span
+                        id="upiAmt">0</span> via GPay / UPI app</button>
+                <div id="qrBox"
                     style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:18px; margin:18px 0; text-align:center;">
                     <div
                         style="font-size:13px; color:var(--chalk-dim); margin-bottom:12px;">Scan
