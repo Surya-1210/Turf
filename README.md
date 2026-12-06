@@ -7,8 +7,7 @@ A web app for booking badminton court slots in Chennai. Users pick a date and sl
 - [Jayaraj](https://github.com/Jayaraj-G)
 - [Surya](https://github.com/Surya-1210)
 
-## Contributors 
-
+## Contributors
 
 <table>
   <tr>
@@ -42,45 +41,4 @@ Price: Rs. 400 per hour
 
 ## Tech Stack
 
-HTML, CSS, Vanilla JavaScript, Supabase (PostgreSQL), GitHub Pages
-
-## Database Setup
-
-Create a bookings table in Supabase:
-
-| Column | Type                                          |
-| ------ | --------------------------------------------- |
-| id     | uuid (primary key, default gen_random_uuid()) |
-| name   | text                                          |
-| phone  | text                                          |
-| date   | date                                          |
-| slots  | text (e.g. 19:00,20:00)                       |
-| total  | int4                                          |
-
-Enable Row Level Security:
-
-alter table bookings enable row level security;
-
-create policy "anon can read" on bookings
-for select to anon using (true);
-
-create policy "anon can insert" on bookings
-for insert to anon with check (true);
-Add your keys in script.js:
-
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
-
-## Run Locally
-
-git clone https://github.com/YOUR-USERNAME/vels-badminton-booking.git
-cd vels-badminton-booking
-Open index.html in a browser (or use VS Code Live Server).
-
-## Deploy
-
-Repo Settings → Pages → Branch: main / (root) → Save.
-
-## Contact
-
-Call or WhatsApp +91 78678 79173.
+HTML, CSS, JavaScript, Supabase
