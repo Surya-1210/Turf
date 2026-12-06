@@ -7,9 +7,8 @@ A web app for booking badminton court slots in Chennai. Users pick a date and sl
 - [Jayaraj](https://github.com/Jayaraj-G)
 - [Surya](https://github.com/Surya-1210)
 
-## Contributors ✨
+## Contributors 
 
-Thanks goes to these wonderful people:
 
 <table>
   <tr>
