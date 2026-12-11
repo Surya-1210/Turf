@@ -1,6 +1,48 @@
-# Vels Indoor Sports Academy - Badminton Court Booking
+<div align="center">
 
-A web app for booking badminton court slots in Chennai. Users pick a date and slots, pay via Google Pay (UPI), and confirm the booking on WhatsApp. Bookings are stored in Supabase so availability is the same for everyone.
+# Vels Indoor Sports Academy
+
+### Book your badminton court in under a minute
+
+Pick a date → choose slots → pay via Google Pay → confirm on WhatsApp
+
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+
+</div>
+
+---
+
+## About
+
+A web app for booking badminton court slots in Chennai. Bookings are stored in Supabase, so slot availability is always the same for everyone.
+
+## Features
+
+| Feature             | Description                                   |
+| ------------------- | --------------------------------------------- |
+| Date Selector       | 7-day selector with live slot availability    |
+| Flexible Hours      | Separate hours for weekdays and weekends      |
+| Multi-Slot Booking  | Multi-slot selection with running total       |
+| Conflict Prevention | Booked slots blocked for all users (Supabase) |
+| Payment             | UPI / Google Pay QR payment                   |
+| Confirmation        | Booking details sent to the owner on WhatsApp |
+| Location            | Embedded Google Maps location                 |
+
+## Hours & Pricing
+
+| Days      | Timings            |
+| --------- | ------------------ |
+| Mon – Fri | 7:00 PM – 11:00 PM |
+| Sat – Sun | 11:00 AM – 8:00 PM |
+
+**Rs. 400 / hour**
+
+## Tech Stack
+
+`HTML` · `CSS` · `JavaScript` · `Supabase`
 
 ## Authors
 
@@ -9,36 +51,12 @@ A web app for booking badminton court slots in Chennai. Users pick a date and sl
 
 ## Contributors
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/surya-vec12">
-        <img src="https://avatars.githubusercontent.com/u/351752823?v=4" width="100" height="100" alt="Surya"/><br />
-        <sub><b>surya-vec12</b></sub>
-      </a>
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/surya-vec12">
+  <img src="https://avatars.githubusercontent.com/u/351752823?v=4" width="80" height="80" alt="surya-vec12" />
+</a>
 
-## Features
+---
 
-- 7-day date selector with live slot availability
-- Different hours for weekdays and weekends
-- Multi-slot selection with running total
-- Booked slots blocked for all users (Supabase)
-- UPI / Google Pay QR payment
-- Booking details sent to owner via WhatsApp
-- Embedded Google Maps location
-
-## Hours and Pricing
-
-| Days      | Hours              |
-| --------- | ------------------ |
-| Mon - Fri | 7:00 PM - 11:00 PM |
-| Sat - Sun | 11:00 AM - 8:00 PM |
-
-Price: Rs. 400 per hour
-
-## Tech Stack
-
-HTML, CSS, JavaScript, Supabase
+<div align="center">
+Made in Chennai
+</div>
