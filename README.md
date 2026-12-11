@@ -58,5 +58,5 @@ A web app for booking badminton court slots in Chennai. Bookings are stored in S
 ---
 
 <div align="center">
-Made in Chennai
+thank you !
 </div>
